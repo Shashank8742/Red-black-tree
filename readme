@@ -1,0 +1,163 @@
+# Red-Black Tree Implementation in C
+
+## 1. Project Overview
+
+A Red-Black Tree is a self-balancing Binary Search Tree (BST) in which each node is assigned a color, either Red or Black.
+
+The tree maintains specific properties after insertion and deletion to ensure that it remains approximately balanced. This helps maintain efficient searching, insertion, and deletion operations.
+
+This project implements a Red-Black Tree using the C programming language.
+
+## 2. Objectives
+
+- To understand the working of Binary Search Trees.
+- To implement a Red-Black Tree using structures and pointers in C.
+- To perform insertion and deletion operations.
+- To implement tree rotations and recoloring.
+- To find the minimum and maximum elements.
+- To display the Red-Black Tree.
+- To maintain Red-Black Tree properties after modifications.
+
+## 3. Data Structure
+
+Each node contains the following members:
+
+```c
+typedef struct node
+{
+    struct node *left;
+    data_t data;
+    struct node *right;
+    int color;
+} tree_t;
+```
+
+The node contains:
+- `left`: Pointer to the left child.
+- `data`: Stores the node's value.
+- `right`: Pointer to the right child.
+- `color`: Stores the color of the node (Red or Black).
+
+## 4. Red-Black Tree Properties
+
+A Red-Black Tree follows these five properties:
+
+1. Every node is either Red or Black.
+2. The root node is always Black.
+3. All NULL leaves are considered Black.
+4. A Red node cannot have a Red child.
+5. Every path from a node to its descendant NULL leaves contains the same number of Black nodes.
+
+These properties ensure that the tree remains balanced.
+
+## 5. Operations Implemented
+
+### 5.1 Insertion
+
+- Inserts a new element into the tree following Binary Search Tree rules.
+- Newly inserted nodes are initially colored Red.
+- Performs recoloring and rotations whenever required.
+- Maintains Red-Black Tree properties.
+
+### 5.2 Deletion
+
+- Searches for the element to be deleted.
+- Handles deletion of nodes with zero, one, or two children.
+- Uses the inorder successor when deleting a node with two children.
+- Performs recoloring and rotations when necessary.
+- Displays whether deletion was successful or unsuccessful.
+
+### 5.3 Find Minimum
+
+- Traverses the left subtree until the leftmost node is reached.
+- Returns the smallest element in the tree.
+
+### 5.4 Find Maximum
+
+- Traverses the right subtree until the rightmost node is reached.
+- Returns the largest element in the tree.
+
+### 5.5 Delete Minimum
+
+- Finds the smallest element in the tree.
+- Deletes that element while maintaining Red-Black Tree properties.
+
+### 5.6 Delete Maximum
+
+- Finds the largest element in the tree.
+- Deletes that element while maintaining Red-Black Tree properties.
+
+### 5.7 Display Tree
+
+- Displays the elements of the Red-Black Tree.
+- Shows the color of each node.
+- Helps visualize the tree structure.
+
+## 6. File Organization
+
+The project can be organized into the following source files:
+
+| File | Description |
+|---|---|
+| `rbt.h` | Header file containing structure definitions, macros, and function prototypes |
+| `insert.c` | Implements insertion |
+| `delete.c` | Implements deletion |
+| `find_minimum.c` | Finds the minimum element |
+| `find_maximum.c` | Finds the maximum element |
+| `delete_minimum.c` | Deletes the minimum element |
+| `delete_maximum.c` | Deletes the maximum element |
+| `print.c` | Displays the tree |
+| `main.c` | Main function and menu-driven interface |
+
+Helper functions for rotations, recoloring, and balancing may be included in the corresponding source files.
+
+## 7. Compilation
+
+Compile the project using GCC:
+
+```bash
+gcc *.c -o rbt
+```
+
+## 8. Execution
+
+On Linux:
+
+```bash
+./rbt
+```
+
+On Windows:
+
+```bash
+rbt.exe
+```
+
+## 9. Time Complexity
+
+Let `n` be the number of nodes in the tree.
+
+| Operation | Time Complexity |
+|---|---|
+| Insertion | O(log n) |
+| Deletion | O(log n) |
+| Find Minimum | O(log n) |
+| Find Maximum | O(log n) |
+| Delete Minimum | O(log n) |
+| Delete Maximum | O(log n) |
+| Display Tree | O(n) |
+
+These complexities assume the Red-Black Tree properties are maintained.
+
+## 10. Advantages
+
+- Maintains a balanced tree structure.
+- Provides efficient searching, insertion, and deletion.
+- Avoids the worst-case linear height of an ordinary unbalanced BST.
+- Supports efficient minimum and maximum operations.
+
+## 11. Conclusion
+
+The Red-Black Tree project demonstrates the implementation of a self-balancing Binary Search Tree using C. It provides operations such as insertion, deletion, finding minimum and maximum elements, and displaying the tree.
+
+By implementing rotations and recoloring techniques, the tree maintains its balancing properties after modifications. This project helps understand advanced data structures, pointers, recursion, dynamic memory allocation, and tree balancing techniques.
